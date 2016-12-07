@@ -1,6 +1,4 @@
-[[https://github.com/Colorado4Wheeler/Homebridge/blob/master/docs/images/product.png]]
-
-
+image::https://raw.githubusercontent.com/Colorado4Wheeler/Homebridge/master/docs/images/product.png[Splash Image]
 
 = Homebridge Buddy
 
