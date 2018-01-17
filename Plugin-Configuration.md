@@ -2,9 +2,13 @@
 
 You access the plugin configuraton via the Indigo menu: Plugins→EPS Homebridge Buddy→Configure.  This lets you configure how all HBB servers will find and communicate with Indigo as well as some other global settings.
 
+***
+
 ## Log Level
 
 The log level is the level of detail to show in the Indigo console log.  Leaving this at Info is likely all you will ever need but if you find yourself having problems you may want to increase to Debug or Thread Debug so that you can work with the developer to determine the source of your issues.
+
+***
 
 ## Homebridge Process Restart Conditions
 
@@ -25,6 +29,8 @@ If you change the connected server of any Wrapper or Alias device or if you chan
 ### Monitored object is deleted from Indigo
 If you delete ANY device that is being referenced or monitored by a Server Device then Homebridge Indigo will automatically restart.
 
+***
+
 ## Sprinkler Run/Progress and Zone Run/Progress
 How you will use Siri to control a sprinkler or zone as well as how it is reported back in the Indigo device list.  Please not that the integrated sprinkler control is still experimental and may not work as intended.
 
@@ -36,6 +42,8 @@ The Indigo device list will show the percentage complete as how much of the Indi
 
 ### Percentage of 100
 This is to simplify how to control your sprinklers via Siri, so telling Siri "set zone 1 to 50%" it will water for 50 minutes while "set zone 8 to 75%" will run your zone for 75 minutes. Note that Indigo will not water for more than 90 minutes, so the last 10% of this cannot be used and will default to 90 minutes if you attempt to exceed Indigo’s maximum run time.
+
+***
 
 ## Indigo Server Configuration
 This area simply tells Homebridge Indigo where to find the Indigo web server when it needs to pass a Siri command on. Instructions on how to use these fields are outlined in the Homebridge Indigo [installation instructions and documentation](http://forums.indigodomo.com/viewtopic.php?f=191&t=15578).
