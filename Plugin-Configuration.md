@@ -39,3 +39,28 @@ This is to simplify how to control your sprinklers via Siri, so telling Siri "se
 
 ## Indigo Server Configuration
 This area simply tells Homebridge Indigo where to find the Indigo web server when it needs to pass a Siri command on. Instructions on how to use these fields are outlined in the Homebridge Indigo [installation instructions and documentation](http://forums.indigodomo.com/viewtopic.php?f=191&t=15578).
+
+### Platform
+
+Cannot be edited and is always "Indigo" because that is required by Homebridge-Indigo.
+
+### Protocol
+
+"http" or "https" depending on how you currently reach your Indigo server.
+
+### Indigo Server IP
+
+Hostname or IP Address of your Indigo web server.
+
+### Indigo Server Port
+
+Port number of your Indigo web server (optional, defaults to "8176" if not specified).
+
+### Indigo Server Path
+
+The path to the root of your Indigo web server (optional, defaults to "" if not specified, only needed if you have a proxy 
+in front of your Indigo web server).
+
+### Web Access Username and Password
+
+Username and password to log into Indigo web server, if applicable.
