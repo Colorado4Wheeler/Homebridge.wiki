@@ -1,23 +1,21 @@
-image::https://raw.githubusercontent.com/Colorado4Wheeler/Homebridge/master/docs/images/product.png[Splash Image]
+# Homebridge Buddy Overview
 
-= Homebridge Buddy
+Homebridge Buddy (HBB) started out as a means to manage the https://github.com/webdeck/homebridge-indigo[Homebridge-Indigo] system.  When Homebridge-Indigo was first released I found it difficult to copy and paste the device and action ID's as they were constantly being changed and the whole process turned me off to using HomeKit.  So HBB was designed to managed the configuration file and to be able to easily add and remove devices as needed.
 
-:plugin: Homebridge Buddy
-:forum: http://forums.indigodomo.com/viewforum.php?f=192[Support Forum]
-:hb: Homebridge Indigo
+As HBB got more use, there were needs to add wrappers and aliases so that you could create your own pseudo devices for HomeKit or have HomeKit refer to your devices as a different name than you had them in Indigo (i.e., Front Porch Sconce could become simply Porch).
 
-== Introduction
-{plugin} is a plugin for the http://perceptiveautomation.com[Indigo] home automation platform and a companion to the http://forums.indigodomo.com/viewtopic.php?f=191&t=15578[Homebridge Indigo] implementation of Homebridge.  This plugin allows you to manage the {hb} installation by giving you a graphical interface within Indigo to configure which devices to include, exclude and define as specialty devices (such as doors, windows, etc).
+It became clear after so many users were struggling with the manual installation of Homebridge and all the various plugins for it that people needed an easy way to add HomeKit support to Indigo.  The Indigo devs approached me to roll Homebridge-Indigo into HBB and I worked with the author of Homebridge-Indigo to create a portable copy of Homebridge and his plugin and added that as part of HBB.
 
-Along with the basic management for {hb}, {plugin} also expands the functionality of {hb} by allowing you to create wrappers and aliases for your Indigo devices where you can either simply rename a devices more suitable for Siri commands or wrap unsupported devices in a way that you can use Siri to control them.
+Today HBB is a full Indigo to HomeKit system, allowing the end user to simply install a single plugin and have a very robust Homebridge system.  This has limitations as a portable version, more complex add-ins, such as cameras and ffmpeg, pose problems for portability and are still not included in the portable version and require the full Homebridge Indigo implementation to utilize.  As HBB matures more and more of these capabilities are added.
 
-=== System Requirements
-{plugin} has been written and optimized for Indigo version 7, earlier versions of Indigo cannot be used for this plugin.  
+## Homebridge Indigo Server
 
-Before you try to use this plugin you should have already installed {hb} according to their instructions.  In future versions we hope to automate the installation of {hb} with the plugin but for now you must have that installed FIRST.
+Homebridge is limited to 99 devices, so HBB allows you to create as many server devices as you need in order to overcome this.  Each server runs in its own thread and as a separate instance, you simply add multiple servers to HomeKit to get as many devices for HomeKit as you need.
 
-=== Support
-All support for {plugin} is provided via the {forum} on Indigo's web site.  Please note that this is a companion to Homebridge Indigo, if you have questions about Homebridge or Homebridge Indigo you should post on the http://forums.indigodomo.com/viewforum.php?f=191&sid=2e9e87b22649331c6ff69819cca5519f[Homebridge Indigo Forum] instead.
+## Aliases
 
-=== Updates and Changes
-The master branch of this GitHub repository is always the latest release version.  If you want to try other versions just change the branch to the version you are interested in and download the plugin from there.
+Alias are new Indigo devices that basically send all commands to a child device, allowing you to keep your Indigo device/action group naming system fully intact but be able to pass it on to HomeKit as something else.  Like stated in the overview, this allows you to call your Front Porch Sconce Light simply Porch in HomeKit by using an alias device.
+
+## Wrappers
+
+Wrappers are similar to aliases and carry all the same functionality, except you can assign each major function of your device to anything in Indigo.  Wrappers are dimmers, so you can pass On, Off and 1-100% Dim to any device or action group and each device can use a different device or action group.  An example of this might be to use each function as an action group to control the shades in a room and then type it as a Window Covering so that in HomeKit you can simply call "open shades" or "close shades" or "set shades to 50%" and each of those commands executes a different device or action group.
