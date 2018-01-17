@@ -54,7 +54,7 @@ Cannot be edited and is always "Indigo" because that is required by Homebridge-I
 
 ### Protocol
 
-"http" or "https" depending on how you currently reach your Indigo server.
+"http" or "https" depending on how you currently reach your Indigo server.  If you aren't quite sure, try opening your browser and entering `http://a.b.c.d:8176/devices/` where a.b.c.d is the IP address you believe your server is on, it should give you a list of your devices.
 
 ### Indigo Server IP
 
